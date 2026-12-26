@@ -114,10 +114,16 @@
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Switcher -->
+                <div class="flex items-center bg-sr-card border border-sr-border rounded-xl p-0.5 text-[11px] font-bold">
+                    <button type="button" id="langEnBtn" class="px-2.5 py-1.5 rounded-lg transition-all">EN</button>
+                    <button type="button" id="langRuBtn" class="px-2.5 py-1.5 rounded-lg transition-all">RU</button>
+                </div>
+
                 <!-- Quick Red Categories Button -->
                 <button id="openRedCategoriesBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 text-red-400 text-xs sm:text-sm font-semibold transition-all">
                     <i class="fa-solid fa-fire text-red-500"></i>
-                    <span class="hidden sm:inline">Красные категории</span>
+                    <span id="txtRedCatBtn" class="hidden sm:inline">Red Categories</span>
                     <span id="redCategoriesCountBadge" class="px-1.5 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-bold">0</span>
                 </button>
 
@@ -125,7 +131,14 @@
                 <div id="navAuthLoggedOut">
                     <button id="openLoginBtn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-sr-card hover:bg-sr-border border border-sr-border text-white text-xs sm:text-sm font-semibold transition-all">
                         <i class="fa-solid fa-right-to-bracket text-orange-400"></i>
-                        <span>Войти</span>
+                        <span id="txtLoginBtn">Log In</span>
+                    </button>
+                </div>
+
+                <div id="navAuthLoggedIn" class="hidden flex items-center gap-2">
+                    <button id="openAddRunNavBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-600/20 transition-all">
+                        <i class="fa-solid fa-plus"></i>
+                        <span id="txtAddRunNav" class="hidden md:inline">Submit Run</span>
                     </button>
                 </div>
 
@@ -169,7 +182,7 @@
                     </div>
                     <div class="pb-1">
                         <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Granny Legacy</h1>
-                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Официальная таблица лидеров Speedrun.wow • Android &amp; PC</p>
+                        <p id="txtHeroSubtitle" class="text-xs sm:text-sm text-gray-400 mt-1">Official Speedrun.wow Leaderboard • Android &amp; PC</p>
                     </div>
                 </div>
 
@@ -187,7 +200,7 @@
                             <div class="text-2xl font-black text-orange-400 leading-none">
                                 <span id="totalRunsCount">0</span>
                             </div>
-                            <div class="text-[11px] text-gray-400 mt-1">всего спидранов</div>
+                            <div id="txtTotalRunsLabel" class="text-[11px] text-gray-400 mt-1">total speedruns</div>
                         </div>
                     </div>
                 </div>
@@ -199,7 +212,7 @@
             <div class="pb-3 border-b border-sr-border">
                 <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-orange-500"></i>
-                    <span>Категории Granny Legacy</span>
+                    <span id="txtCategoriesTitle">Granny Legacy Categories</span>
                 </h2>
             </div>
 
@@ -214,14 +227,12 @@
                     <i class="fa-solid fa-lock text-amber-400 text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="text-sm sm:text-base font-bold text-amber-300">Категория временно на замке!</h3>
-                    <p id="lockedBannerText" class="text-xs sm:text-sm text-amber-200/80 mt-0.5">
-                        Разделы <strong>PC</strong> и <strong>Any% Glitched</strong> закрыты для загрузки спидранов, пока в общем счётчике у <strong>I_Wow_IkI</strong> не будет 90 спидранов.
-                    </p>
+                    <h3 id="txtLockedTitle" class="text-sm sm:text-base font-bold text-amber-300">Category is currently locked!</h3>
+                    <p id="lockedBannerText" class="text-xs sm:text-sm text-amber-200/80 mt-0.5"></p>
                 </div>
             </div>
             <div class="px-3.5 py-2 rounded-xl bg-black/40 border border-amber-500/30 text-amber-300 text-xs font-bold shrink-0">
-                Прогресс: <span id="lockedBannerCount">0</span> / 90
+                <span id="txtProgressLabel">Progress:</span> <span id="lockedBannerCount">0</span> / 90
             </div>
         </div>
 
@@ -232,8 +243,8 @@
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span id="activeCategoryStatusDot" class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-                        <h2 class="text-base sm:text-lg font-extrabold text-white">Таблица лидеров</h2>
-                        <span id="activeRunsBadge" class="px-2 py-0.5 rounded-md bg-sr-bg border border-sr-border text-xs font-bold text-gray-300">0 спидранов</span>
+                        <h2 id="txtLeaderboardTitle" class="text-base sm:text-lg font-extrabold text-white">Leaderboard</h2>
+                        <span id="activeRunsBadge" class="px-2 py-0.5 rounded-md bg-sr-bg border border-sr-border text-xs font-bold text-gray-300">0 runs</span>
                     </div>
                     <p id="activeCategoryBreadcrumb" class="text-xs sm:text-sm text-gray-400 mt-1 font-medium"></p>
                 </div>
@@ -242,7 +253,7 @@
                 <div id="leaderboardAddBtnWrap" class="hidden">
                     <button id="openAddRunBoardBtn" class="w-full md:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow-lg shadow-red-600/20 transition-all">
                         <i class="fa-solid fa-plus-circle"></i>
-                        <span>Добавить спидран сюда</span>
+                        <span id="txtAddRunBoard">Submit Run Here</span>
                     </button>
                 </div>
             </div>
@@ -252,12 +263,12 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-sr-border bg-sr-bg/60 text-[11px] uppercase tracking-wider text-gray-400">
-                            <th class="py-3.5 px-4 font-bold w-20">Место</th>
-                            <th class="py-3.5 px-4 font-bold">Игрок</th>
-                            <th class="py-3.5 px-4 font-bold">Время</th>
-                            <th class="py-3.5 px-4 font-bold hidden sm:table-cell">Дата</th>
-                            <th class="py-3.5 px-4 font-bold">Видео (YouTube)</th>
-                            <th id="thActions" class="py-3.5 px-4 font-bold text-right hidden">Действия</th>
+                            <th id="thPlace" class="py-3.5 px-4 font-bold w-20">Rank</th>
+                            <th id="thPlayer" class="py-3.5 px-4 font-bold">Player</th>
+                            <th id="thTime" class="py-3.5 px-4 font-bold">Time</th>
+                            <th id="thDate" class="py-3.5 px-4 font-bold hidden sm:table-cell">Date</th>
+                            <th id="thVideo" class="py-3.5 px-4 font-bold">Video (YouTube)</th>
+                            <th id="thActions" class="py-3.5 px-4 font-bold text-right hidden">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboardBody" class="divide-y divide-sr-border/60 text-sm">
@@ -271,9 +282,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-sr-card border border-sr-border flex items-center justify-center mx-auto mb-3 text-gray-500 text-2xl">
                     <i class="fa-solid fa-stopwatch"></i>
                 </div>
-                <h3 class="text-base font-bold text-white">В этой категории пока нет спидранов</h3>
-                <p class="text-xs sm:text-sm text-gray-400 mt-1 max-w-md mx-auto">
-                    Когда I_Wow_IkI добавит сюда спидран, эта категория автоматически окрасится в красный цвет.
+                <h3 id="txtEmptyTitle" class="text-base font-bold text-white">No speedruns in this category yet</h3>
+                <p id="txtEmptySub" class="text-xs sm:text-sm text-gray-400 mt-1 max-w-md mx-auto">
+                    When I_Wow_IkI submits a run here, this category will automatically turn red.
                 </p>
             </div>
         </section>
@@ -573,6 +584,7 @@
         // 2. APPLICATION STATE
         // =====================================================================
         const state = {
+            lang: localStorage.getItem('speedrun_wow_lang') || 'en',
             isLoggedIn: false,
             runs: [],
             settings: {
@@ -591,204 +603,98 @@
             pendingDeleteId: null
         };
 
-        // Fragment 2 of obfuscated credential
-        const _kB = [53, 43, 51, 8470];
-
-        // =====================================================================
-        // 3. FIREBASE INITIALIZATION (PREVIEW + INTERNET DEPLOYMENT)
-        // =====================================================================
-        let db = null;
-        let auth = null;
-        let fbUser = null;
-        let useFirebase = false;
-        let isPublicWebMode = false;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'speedrun-wow-default';
-
-        function getRunsCollectionRef() {
-            if (isPublicWebMode) {
-                return collection(db, 'speedrun_wow_runs');
+        const I18N = {
+            en: {
+                redCategories: 'Red Categories',
+                login: 'Log In',
+                submitRun: 'Submit Run',
+                submitRunHere: 'Submit Run Here',
+                heroSubtitle: 'Official Speedrun.wow Leaderboard • Android & PC',
+                totalRuns: 'total speedruns',
+                categoriesTitle: 'Granny Legacy Categories',
+                lockedTitle: 'Category is currently locked!',
+                lockedDesc: (rem) => `<strong>PC</strong> and <strong>Any% Glitched</strong> are locked until <strong>I_Wow_IkI</strong> reaches 90 total runs. <strong>${rem}</strong> left.`,
+                progress: 'Progress:',
+                leaderboard: 'Leaderboard',
+                runCount: (n) => `${n} ${n === 1 ? 'run' : 'runs'}`,
+                thPlace: 'Rank',
+                thPlayer: 'Player',
+                thTime: 'Time',
+                thDate: 'Date',
+                thVideo: 'Video (YouTube)',
+                thActions: 'Actions',
+                emptyTitle: 'No speedruns in this category yet',
+                emptySub: 'When I_Wow_IkI submits a run here, this category will automatically turn red.',
+                noVideo: 'No video',
+                watch: 'Watch',
+                link: 'Link',
+                syncActive: 'Cloud sync active',
+                localMode: 'Local mode (offline)'
+            },
+            ru: {
+                redCategories: 'Красные категории',
+                login: 'Войти',
+                submitRun: 'Добавить спидран',
+                submitRunHere: 'Добавить спидран сюда',
+                heroSubtitle: 'Официальная таблица лидеров Speedrun.wow • Android & PC',
+                totalRuns: 'всего спидранов',
+                categoriesTitle: 'Категории Granny Legacy',
+                lockedTitle: 'Категория временно на замке!',
+                lockedDesc: (rem) => `Разделы <strong>PC</strong> и <strong>Any% Glitched</strong> на замке, пока у <strong>I_Wow_IkI</strong> не будет 90 спидранов. Осталось ещё <strong>${rem}</strong>.`,
+                progress: 'Прогресс:',
+                leaderboard: 'Таблица лидеров',
+                runCount: (n) => `${n} ${n === 1 ? 'спидран' : (n >= 2 && n <= 4 ? 'спидрана' : 'спидранов')}`,
+                thPlace: 'Место',
+                thPlayer: 'Игрок',
+                thTime: 'Время',
+                thDate: 'Дата',
+                thVideo: 'Видео (YouTube)',
+                thActions: 'Действия',
+                emptyTitle: 'В этой категории пока нет спидранов',
+                emptySub: 'Когда I_Wow_IkI добавит сюда спидран, эта категория автоматически окрасится в красный цвет.',
+                noVideo: 'Нет видео',
+                watch: 'Смотреть',
+                link: 'Ссылка',
+                syncActive: 'Синхронизация активна',
+                localMode: 'Локальный режим (без облака)'
             }
-            return collection(db, 'artifacts', appId, 'public', 'data', 'speedruns');
-        }
+        };
 
-        function getSettingsDocRef() {
-            if (isPublicWebMode) {
-                return doc(db, 'speedrun_wow_meta', 'settings');
-            }
-            return doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
-        }
+        function applyTranslations() {
+            const t = I18N[state.lang] || I18N.en;
+            document.documentElement.lang = state.lang;
 
-        async function initStorage() {
-            try {
-                let activeConfig = null;
+            document.getElementById('langEnBtn').className = state.lang === 'en'
+                ? 'px-2.5 py-1.5 rounded-lg bg-orange-600 text-white transition-all'
+                : 'px-2.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all';
+            document.getElementById('langRuBtn').className = state.lang === 'ru'
+                ? 'px-2.5 py-1.5 rounded-lg bg-orange-600 text-white transition-all'
+                : 'px-2.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all';
 
-                // 1. Режим предпросмотра (встроенный Firebase)
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    activeConfig = JSON.parse(__firebase_config);
-                    isPublicWebMode = false;
-                }
-                // 2. Режим публикации в интернете (свои ключи MY_FIREBASE_CONFIG)
-                else if (MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.apiKey !== "ВСТАВЬ_СЮДА") {
-                    activeConfig = MY_FIREBASE_CONFIG;
-                    isPublicWebMode = true;
-                }
+            document.getElementById('txtRedCatBtn').textContent = t.redCategories;
+            document.getElementById('txtLoginBtn').textContent = t.login;
+            document.getElementById('txtAddRunNav').textContent = t.submitRun;
+            document.getElementById('txtHeroSubtitle').textContent = t.heroSubtitle;
+            document.getElementById('txtTotalRunsLabel').textContent = t.totalRuns;
+            document.getElementById('txtCategoriesTitle').textContent = t.categoriesTitle;
+            document.getElementById('txtLockedTitle').textContent = t.lockedTitle;
+            document.getElementById('txtProgressLabel').textContent = t.progress;
+            document.getElementById('txtLeaderboardTitle').textContent = t.leaderboard;
+            document.getElementById('txtAddRunBoard').textContent = t.submitRunHere;
+            document.getElementById('thPlace').textContent = t.thPlace;
+            document.getElementById('thPlayer').textContent = t.thPlayer;
+            document.getElementById('thTime').textContent = t.thTime;
+            document.getElementById('thDate').textContent = t.thDate;
+            document.getElementById('thVideo').textContent = t.thVideo;
+            document.getElementById('thActions').textContent = t.thActions;
+            document.getElementById('txtEmptyTitle').textContent = t.emptyTitle;
+            document.getElementById('txtEmptySub').textContent = t.emptySub;
 
-                if (activeConfig) {
-                    const app = initializeApp(activeConfig);
-                    db = getFirestore(app);
-                    auth = getAuth(app);
-
-                    if (!isPublicWebMode && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                        fbUser = cred.user;
-                    } else {
-                        const cred = await signInAnonymously(auth);
-                        fbUser = cred.user;
-                    }
-
-                    if (fbUser) {
-                        useFirebase = true;
-                        setupRealtimeListeners();
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.warn("Firebase unavailable, running in local preview mode:", err);
-            }
-            document.getElementById('syncStatusIndicator').innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Локальный режим (без облака)</span>`;
-            renderAll();
-        }
-
-        function setupRealtimeListeners() {
-            if (!useFirebase || !fbUser) return;
-
-            const runsCol = getRunsCollectionRef();
-            onSnapshot(runsCol, (snapshot) => {
-                const loaded = [];
-                snapshot.forEach(docSnap => {
-                    loaded.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                state.runs = loaded;
-                renderAll();
-            }, (err) => {
-                console.error("Error listening to speedruns:", err);
-                showToast("Ошибка загрузки спидранов", "error");
-            });
-
-            const settingsDoc = getSettingsDocRef();
-            onSnapshot(settingsDoc, (docSnap) => {
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    state.settings.avatar = data.avatar || DEFAULT_AVATAR;
-                    state.settings.gameCover = data.gameCover || DEFAULT_COVER;
-                    state.settings.customPassword = data.customPassword || null;
-                }
-                renderAll();
-            }, (err) => {
-                console.error("Error listening to settings:", err);
-            });
-        }
-
-        // Fragment 3 of obfuscated credential
-        const _kC = "MTkwaA==";
-
-        // =====================================================================
-        // 4. HELPER FUNCTIONS
-        // =====================================================================
-        function isUnlocked() {
-            return state.runs.length >= UNLOCK_THRESHOLD;
-        }
-
-        function isCategoryLocked(catObj) {
-            if (isUnlocked()) return false;
-            return catObj.platform === 'PC' || catObj.subcat === 'Any% Glitched';
-        }
-
-        function getCategoryKey(obj) {
-            return `${obj.platform}|${obj.seed}|${obj.subcat}|${obj.difficulty}|${obj.grandpa}|${obj.ending}`;
-        }
-
-        function getRunsForCategory(catObj) {
-            const key = getCategoryKey(catObj);
-            return state.runs
-                .filter(r => getCategoryKey(r) === key)
-                .sort((a, b) => (Number(a.place) || 9999) - (Number(b.place) || 9999));
-        }
-
-        function extractYouTubeId(url) {
-            if (!url) return null;
-            const patterns = [
-                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/
-            ];
-            for (const regex of patterns) {
-                const match = url.match(regex);
-                if (match && match[1]) return match[1];
-            }
-            return null;
-        }
-
-        // Compress uploaded image via Canvas so it fits easily in Firestore (< 1MB)
-        function compressImageFile(file, maxWidth, maxHeight) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error("Ошибка чтения файла"));
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onerror = () => reject(new Error("Некорректное изображение"));
-                    img.onload = () => {
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxWidth) {
-                            h = Math.round((h * maxWidth) / w);
-                            w = maxWidth;
-                        }
-                        if (h > maxHeight) {
-                            w = Math.round((w * maxHeight) / h);
-                            h = maxHeight;
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', 0.8));
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-red-950/95 border-red-500/60 text-red-200'
-                : 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200';
-            const icon = type === 'error' ? 'fa-circle-exclamation text-red-400' : 'fa-circle-check text-emerald-400';
-
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-semibold animate-fade-in ${colors}`;
-            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        function openModal(id) {
-            const el = document.getElementById(id);
-            el.classList.remove('hidden');
-            el.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-            if (id === 'videoModal') {
-                document.getElementById('youtubeIframe').src = '';
+            const syncEl = document.getElementById('syncStatusIndicator');
+            if (syncEl) {
+                syncEl.innerHTML = useFirebase
+                    ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${t.syncActive}</span>`
+                    : `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${t.localMode}</span>`;
             }
         }
 
@@ -799,6 +705,7 @@
         // 5. RENDERING FUNCTIONS
         // =====================================================================
         function renderAll() {
+            applyTranslations();
             renderProfileAndHero();
             renderFilters();
             renderLeaderboard();
@@ -902,6 +809,7 @@
         }
 
         function renderLeaderboard() {
+            const t = I18N[state.lang] || I18N.en;
             const locked = isCategoryLocked(state.selected);
             const runs = getRunsForCategory(state.selected);
             const hasRuns = runs.length > 0;
@@ -912,8 +820,7 @@
             if (locked) {
                 lockedBanner.classList.remove('hidden');
                 const remaining = Math.max(0, UNLOCK_THRESHOLD - state.runs.length);
-                document.getElementById('lockedBannerText').innerHTML =
-                    `Разделы <strong>PC</strong> и <strong>Any% Glitched</strong> на замке, пока у <strong>I_Wow_IkI</strong> не будет 90 спидранов. Осталось ещё <strong>${remaining}</strong>.`;
+                document.getElementById('lockedBannerText').innerHTML = t.lockedDesc(remaining);
                 addBoardBtn.disabled = true;
             } else {
                 lockedBanner.classList.add('hidden');
@@ -937,7 +844,7 @@
                 badge.className = 'px-2 py-0.5 rounded-md bg-sr-bg border border-sr-border text-xs font-bold text-gray-300';
             }
 
-            badge.textContent = `${runs.length} ${runs.length === 1 ? 'спидран' : (runs.length >= 2 && runs.length <= 4 ? 'спидрана' : 'спидранов')}`;
+            badge.textContent = t.runCount(runs.length);
             document.getElementById('activeCategoryBreadcrumb').textContent =
                 `${state.selected.platform} • ${state.selected.seed} • ${state.selected.subcat} • ${state.selected.difficulty} • ${state.selected.grandpa} • ${state.selected.ending}`;
 
@@ -968,7 +875,7 @@
                 }
 
                 const ytId = extractYouTubeId(run.youtubeUrl);
-                let videoCellHtml = `<span class="text-xs text-gray-500">Нет видео</span>`;
+                let videoCellHtml = `<span class="text-xs text-gray-500">${t.noVideo}</span>`;
                 if (ytId) {
                     videoCellHtml = `
                         <button type="button" data-play-run="${run.id}" class="group flex items-center gap-2.5 p-1 pr-3 rounded-xl bg-sr-bg hover:bg-red-600/20 border border-sr-border hover:border-red-500/50 transition-all">
@@ -978,11 +885,11 @@
                                     <i class="fa-solid fa-play text-white text-[10px]"></i>
                                 </div>
                             </div>
-                            <span class="text-xs font-bold text-gray-200 group-hover:text-red-300">Смотреть</span>
+                            <span class="text-xs font-bold text-gray-200 group-hover:text-red-300">${t.watch}</span>
                         </button>
                     `;
                 } else if (run.youtubeUrl) {
-                    videoCellHtml = `<a href="${run.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-orange-400 hover:underline font-semibold"><i class="fa-solid fa-link mr-1"></i>Ссылка</a>`;
+                    videoCellHtml = `<a href="${run.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-orange-400 hover:underline font-semibold"><i class="fa-solid fa-link mr-1"></i>${t.link}</a>`;
                 }
 
                 tr.innerHTML = `
@@ -1191,6 +1098,17 @@
         // =====================================================================
         // 8. EVENT LISTENERS
         // =====================================================================
+        document.getElementById('langEnBtn').addEventListener('click', () => {
+            state.lang = 'en';
+            localStorage.setItem('speedrun_wow_lang', 'en');
+            renderAll();
+        });
+        document.getElementById('langRuBtn').addEventListener('click', () => {
+            state.lang = 'ru';
+            localStorage.setItem('speedrun_wow_lang', 'ru');
+            renderAll();
+        });
+
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
             btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
